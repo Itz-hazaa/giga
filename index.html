@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gigamind Academy ⚗️ – Shaping Future Doctors & Academic Achievers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,400;1,9..144,600&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════
+   DESIGN TOKENS
+═══════════════════════════════════════ */
+:root{
+  --ink:#05090F;
+  --ink-2:#151E30;
+  --mid:#3A4A6B;
+  --soft:#7A8EAF;
+  --line:rgba(80,120,200,0.13);
+  --bg:#F4F6FB;
+  --surface:#FFFFFF;
+  --blue:#1240CF;
+  --blue-2:#1C52F5;
+  --cyan:#00BFD8;
+  --violet:#6520E0;
+  --teal:#00A896;
+  --gold:#D4960A;
+  --rose:#D92B5A;
+  --green:#0D8C5B;
+  --glass:rgba(255,255,255,0.78);
+  --glass-border:rgba(255,255,255,0.9);
+  --shadow-sm:0 2px 12px rgba(10,20,60,0.07);
+  --shadow:0 6px 32px rgba(10,20,60,0.10);
+  --shadow-lg:0 18px 60px rgba(10,20,60,0.16);
+  --shadow-xl:0 32px 90px rgba(10,20,60,0.22);
+  --r:14px;
+  --r-lg:24px;
+  --r-xl:36px;
+  --nav-h:72px;
+  --fd:'Fraunces',serif;
+  --fb:'Outfit',sans-serif;
+  --fm:'JetBrains Mono',monospace;
+}
+[data-theme="dark"]{
+  --ink:#EDF2FF;
+  --ink-2:#C0CCEE;
+  --mid:#8094C0;
+  --soft:#4A5A80;
+  --line:rgba(100,140,255,0.11);
+  --bg:#060C1C;
+  --surface:#0D1632;
+  --glass:rgba(13,22,50,0.85);
+  --glass-border:rgba(255,255,255,0.07);
+  --shadow-sm:0 2px 12px rgba(0,0,0,0.4);
+  --shadow:0 6px 32px rgba(0,0,0,0.5);
+  --shadow-lg:0 18px 60px rgba(0,0,0,0.55);
+  --shadow-xl:0 32px 90px rgba(0,0,0,0.65);
+}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);overflow-x:hidden;transition:background .4s,color .4s;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;display:block;object-fit:cover;}
+ul{list-style:none;}
+.container{width:min(1160px,92vw);margin-inline:auto;}
+.section{padding:110px 0;}
+.center{text-align:center;}
+.center .lead{margin-inline:auto;}
+
+/* ── TYPOGRAPHY ── */
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,rgba(18,64,207,.09),rgba(0,191,216,.09));
+  border:1.5px solid rgba(18,64,207,.20);
+  border-radius:99px;padding:8px 20px;
+  font-family:var(--fm);font-size:.72rem;font-weight:600;
+  color:var(--blue);letter-spacing:.08em;text-transform:uppercase;
+  margin-bottom:20px;
+}
+.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(.8);}}
+
+h2.display{
+  font-family:var(--fd);font-size:clamp(2.1rem,4.5vw,3.3rem);
+  font-weight:700;line-height:1.1;letter-spacing:-.025em;
+  margin-bottom:18px;color:var(--ink);
+}
+.lead{font-size:1.05rem;color:var(--mid);line-height:1.82;max-width:580px;}
+.hi{
+  background:linear-gradient(130deg,var(--blue) 0%,var(--cyan) 55%,var(--teal) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+
+/* ── PROGRESS BAR ── */
+#pgbar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan),var(--violet));z-index:2000;transition:width .1s;}
+
+/* ── BUTTONS ── */
+.btn{
+  display:inline-flex;align-items:center;gap:9px;font-family:var(--fb);
+  font-size:.94rem;font-weight:600;padding:14px 30px;border-radius:99px;
+  border:none;cursor:pointer;transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.btn::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,.12);opacity:0;transition:opacity .25s;}
+.btn:hover::after{opacity:1;}
+.btn:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);}
+.btn:active{transform:translateY(0);}
+.btn-p{background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;box-shadow:0 8px 24px rgba(18,64,207,.35);}
+.btn-o{background:var(--glass);backdrop-filter:blur(16px);border:2px solid var(--line);color:var(--ink);}
+.btn-sm{padding:10px 22px;font-size:.85rem;}
+.btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.3);color:#fff;}
+.btn-ghost:hover{background:rgba(255,255,255,.12);}
+
+/* ═══════════════════════════════════════
+   NAVBAR
+═══════════════════════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;height:var(--nav-h);
+  display:flex;align-items:center;
+  background:var(--glass);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--line);transition:box-shadow .4s,background .4s;
+}
+#nav.scrolled{box-shadow:var(--shadow);}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;width:100%;}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--fd);font-size:1.25rem;font-weight:700;color:var(--ink);}
+.logo-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:grid;place-items:center;color:#fff;
+  font-size:1rem;font-weight:800;font-family:var(--fd);
+  box-shadow:0 4px 14px rgba(18,64,207,.35);flex-shrink:0;
+}
+.nav-links{display:flex;align-items:center;gap:32px;}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--mid);transition:color .25s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .28s;}
+.nav-links a:hover{color:var(--ink);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+#navCta{display:none;}
+.theme-btn{
+  width:40px;height:40px;border-radius:50%;background:var(--glass);
+  border:1.5px solid var(--line);display:grid;place-items:center;
+  cursor:pointer;font-size:1rem;transition:all .3s;
+}
+.theme-btn:hover{transform:rotate(25deg);}
+.ham{display:none;flex-direction:column;gap:5px;cursor:pointer;width:30px;padding:4px;}
+.ham span{height:2px;background:var(--ink);border-radius:99px;transition:all .3s;}
+.mob-menu{
+  display:none;position:fixed;inset:0;top:var(--nav-h);
+  background:var(--bg);z-index:999;padding:36px;
+  flex-direction:column;gap:24px;
+}
+.mob-menu.open{display:flex;}
+.mob-menu a{font-size:1.2rem;font-weight:500;color:var(--ink);padding:8px 0;border-bottom:1px solid var(--line);}
+
+/* ═══════════════════════════════════════
+   HERO
+═══════════════════════════════════════ */
+#hero{
+  min-height:100vh;
+  padding-top:calc(var(--nav-h) + 70px);
+  padding-bottom:90px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+}
+
+/* Hero dark deep background so text always readable */
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 75% 65% at 8% 18%,rgba(18,64,207,.16) 0%,transparent 65%),
+    radial-gradient(ellipse 55% 50% at 90% 80%,rgba(0,191,216,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 45% 55% at 55% 2%,rgba(101,32,224,.10) 0%,transparent 60%),
+    var(--bg);
+}
+.hero-mesh{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(18,64,207,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(18,64,207,.035) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+
+/* Floating science elements — kept purely decorative, z-index 1 */
+.sci-float{position:absolute;z-index:1;pointer-events:none;}
+.elem-chip{
+  background:var(--glass);backdrop-filter:blur(12px);
+  border:1.5px solid var(--line);border-radius:12px;
+  padding:8px 11px 6px;text-align:center;box-shadow:var(--shadow-sm);
+  font-family:var(--fm);min-width:60px;
+}
+.elem-chip .en{font-size:.54rem;color:var(--soft);display:block;}
+.elem-chip .es{font-size:1.35rem;font-weight:700;display:block;line-height:1.1;}
+.elem-chip .el{font-size:.5rem;color:var(--soft);display:block;margin-top:1px;}
+.formula-chip{
+  background:var(--glass);backdrop-filter:blur(12px);
+  border:1.5px solid var(--line);border-radius:10px;
+  padding:7px 14px;font-family:var(--fm);
+  font-size:.85rem;font-weight:700;box-shadow:var(--shadow-sm);white-space:nowrap;
+}
+.score-badge{
+  color:#fff;border-radius:10px;padding:7px 14px;
+  font-size:.73rem;font-weight:700;box-shadow:0 6px 20px rgba(18,64,207,.28);
+  white-space:nowrap;font-family:var(--fm);
+}
+
+.fa{animation:floatA 7s ease-in-out infinite;}
+.fb{animation:floatB 6s ease-in-out infinite;}
+.fa2{animation:floatA 8.5s 1s ease-in-out infinite;}
+.fb2{animation:floatB 5.5s .6s ease-in-out infinite;}
+.fa3{animation:floatA 9s 2s ease-in-out infinite;}
+.fb3{animation:floatB 6.5s 1.5s ease-in-out infinite;}
+.fa4{animation:floatA 7.5s .9s ease-in-out infinite;}
+.fb4{animation:floatB 8s 2.3s ease-in-out infinite;}
+.fa5{animation:floatA 6.5s 3s ease-in-out infinite;}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-16px) rotate(2deg);}}
+@keyframes floatB{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(13px) rotate(-2deg);}}
+
+/* Hero layout — z-index:2 ensures content always above decorations */
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.05fr 0.95fr;
+  gap:60px;align-items:center;
+}
+.hero-left{animation:fadeUp .85s ease both;}
+
+.hero-h1{
+  font-family:var(--fd);
+  font-size:clamp(3rem,5.8vw,4.8rem);
+  font-weight:800;line-height:1.06;
+  letter-spacing:-.03em;
+  margin-bottom:10px;
+  /* CRITICAL: always solid colour + explicit z-index so no background bleeds through */
+  color:var(--ink);
+  position:relative;z-index:1;
+}
+/* Gradient only on the "Gigamind" span */
+.hero-h1 .brand-gradient{
+  background:linear-gradient(130deg,var(--blue) 0%,var(--cyan) 50%,var(--teal) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-family:var(--fd);font-style:italic;
+  font-size:1.18rem;color:var(--mid);margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.hero-desc{
+  font-size:1.02rem;color:var(--mid);line-height:1.84;
+  margin-bottom:36px;max-width:480px;
+  position:relative;z-index:1;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;}
+
+.hero-stats{
+  display:flex;gap:0;margin-top:44px;
+  background:var(--glass);backdrop-filter:blur(16px);
+  border:1.5px solid var(--line);border-radius:var(--r-lg);
+  overflow:hidden;box-shadow:var(--shadow-sm);
+  width:fit-content;
+}
+.hs{padding:20px 28px;text-align:center;position:relative;}
+.hs+.hs::before{content:'';position:absolute;left:0;top:15%;height:70%;width:1px;background:var(--line);}
+.hs-n{
+  font-family:var(--fd);font-size:1.85rem;font-weight:700;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1;
+}
+.hs-l{font-size:.74rem;color:var(--soft);font-weight:500;margin-top:4px;}
+
+/* ── HERO RIGHT: Performance Card ── */
+.hero-right{
+  display:flex;justify-content:center;align-items:center;
+  animation:fadeUp .85s .18s ease both;
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:none;}}
+
+.perf-card{
+  width:100%;max-width:430px;
+  background:var(--surface);
+  border:1.5px solid var(--line);border-radius:var(--r-xl);
+  padding:32px;box-shadow:var(--shadow-xl);
+  position:relative;overflow:hidden;
+}
+.perf-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(18,64,207,.08),transparent 70%);
+  pointer-events:none;
+}
+.perf-head{margin-bottom:24px;}
+.perf-title{font-family:var(--fd);font-size:1.1rem;font-weight:700;margin-bottom:4px;}
+.perf-sub{font-size:.76rem;color:var(--soft);font-family:var(--fm);}
+.subject-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px;}
+.stab{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:12px;padding:12px 8px;text-align:center;
+  transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:default;
+}
+.stab:hover{transform:translateY(-3px);}
+.stab-icon{font-size:1.3rem;margin-bottom:3px;}
+.stab-name{font-size:.68rem;font-weight:600;color:var(--mid);}
+.stab.active{
+  background:linear-gradient(135deg,rgba(18,64,207,.1),rgba(0,191,216,.08));
+  border-color:rgba(18,64,207,.28);
+}
+.stab.active .stab-name{color:var(--blue);}
+
+.chart-label{font-family:var(--fm);font-size:.64rem;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.bar-label{font-size:.72rem;color:var(--mid);width:58px;flex-shrink:0;}
+.bar-track{flex:1;height:7px;background:rgba(18,64,207,.07);border-radius:99px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:99px;width:0;transition:width 1.2s cubic-bezier(.25,1,.5,1);}
+.bf-b{background:linear-gradient(90deg,var(--blue),var(--cyan));}
+.bf-v{background:linear-gradient(90deg,var(--violet),#A855F7);}
+.bf-t{background:linear-gradient(90deg,var(--teal),#22D3EE);}
+.bf-g{background:linear-gradient(90deg,var(--gold),#FBBF24);}
+.bar-val{font-family:var(--fm);font-size:.68rem;font-weight:700;color:var(--blue);width:30px;text-align:right;flex-shrink:0;}
+.perf-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:16px;padding-top:14px;border-top:1px solid var(--line);
+}
+.pf-label{font-size:.74rem;color:var(--soft);}
+.pf-label strong{color:var(--blue);}
+.pf-badge{
+  background:linear-gradient(135deg,var(--gold),#B8760A);
+  color:#fff;border-radius:99px;padding:5px 13px;
+  font-size:.7rem;font-weight:700;font-family:var(--fm);
+}
+
+/* ═══════════════════════════════════════
+   COUNTERS / STATS BAND
+═══════════════════════════════════════ */
+#counters{
+  padding:70px 0;
+  background:linear-gradient(135deg,rgba(18,64,207,.06),rgba(0,191,216,.06),rgba(101,32,224,.04));
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.counters-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.count-card{
+  background:var(--glass);backdrop-filter:blur(16px);
+  border:1.5px solid var(--line);border-radius:var(--r-lg);
+  padding:32px 20px;text-align:center;box-shadow:var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.count-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);}
+.count-icon{font-size:2rem;margin-bottom:12px;}
+.count-num{
+  font-family:var(--fd);font-size:2.6rem;font-weight:800;line-height:1;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:8px;
+}
+.count-label{font-size:.85rem;color:var(--mid);font-weight:500;}
+
+/* ═══════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════ */
+#about{background:var(--surface);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center;}
+.about-visual{position:relative;}
+.about-big-card{
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  border-radius:var(--r-xl);padding:48px 36px;color:#fff;
+  box-shadow:var(--shadow-xl);position:relative;overflow:hidden;
+}
+.about-big-card::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.about-big-card::after{
+  content:'';position:absolute;bottom:-40px;left:-30px;
+  width:140px;height:140px;border-radius:50%;
+  background:rgba(255,255,255,.05);
+}
+.abc-label{font-family:var(--fm);font-size:.7rem;font-weight:600;opacity:.7;letter-spacing:.1em;margin-bottom:12px;}
+.abc-num{font-family:var(--fd);font-size:5rem;font-weight:800;line-height:1;margin-bottom:8px;}
+.abc-text{font-size:1.1rem;opacity:.85;line-height:1.5;}
+.about-mini-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;}
+.amc{
+  background:var(--glass);backdrop-filter:blur(14px);
+  border:1.5px solid var(--line);border-radius:var(--r);
+  padding:18px;
+}
+.amc-icon{font-size:1.5rem;margin-bottom:8px;}
+.amc-title{font-family:var(--fd);font-size:1.05rem;font-weight:700;margin-bottom:4px;}
+.amc-sub{font-size:.82rem;color:var(--mid);}
+
+.about-right{}
+.about-right .eyebrow-pill{margin-bottom:18px;}
+.about-right h2{margin-bottom:16px;}
+.about-right .lead{margin-bottom:32px;}
+.about-points{display:flex;flex-direction:column;gap:16px;}
+.ap{display:flex;align-items:flex-start;gap:14px;}
+.ap-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;font-size:1.1rem;
+}
+.ap-icon.b{background:linear-gradient(135deg,rgba(18,64,207,.12),rgba(0,191,216,.10));}
+.ap-icon.v{background:linear-gradient(135deg,rgba(101,32,224,.12),rgba(168,85,247,.10));}
+.ap-icon.t{background:linear-gradient(135deg,rgba(0,168,150,.12),rgba(34,211,238,.10));}
+.ap-icon.g{background:linear-gradient(135deg,rgba(212,150,10,.12),rgba(251,191,36,.10));}
+.ap-title{font-weight:600;font-size:.97rem;margin-bottom:3px;}
+.ap-desc{font-size:.85rem;color:var(--mid);line-height:1.6;}
+
+/* ═══════════════════════════════════════
+   COURSES
+═══════════════════════════════════════ */
+#courses{background:var(--bg);}
+.courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.course-card{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.course-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-xl);}
+.course-banner{
+  height:180px;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;overflow:hidden;
+}
+.cb-neet{background:linear-gradient(135deg,#0F2E9E,#1C52F5,#00BFD8);}
+.cb-11{background:linear-gradient(135deg,#3B0D8C,#6520E0,#A855F7);}
+.cb-12{background:linear-gradient(135deg,#065C3E,#0D8C5B,#00A896);}
+.course-banner-icon{font-size:3.5rem;filter:drop-shadow(0 4px 16px rgba(0,0,0,.3));}
+.course-banner-badge{
+  position:absolute;top:14px;right:14px;
+  background:rgba(255,255,255,.22);backdrop-filter:blur(10px);
+  color:#fff;border-radius:99px;padding:5px 14px;
+  font-size:.7rem;font-weight:700;font-family:var(--fm);border:1.5px solid rgba(255,255,255,.25);
+}
+.course-body{padding:28px;}
+.course-name{font-family:var(--fd);font-size:1.25rem;font-weight:700;margin-bottom:10px;}
+.course-desc{font-size:.88rem;color:var(--mid);line-height:1.72;margin-bottom:18px;}
+.course-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:22px;}
+.ctag{
+  background:linear-gradient(135deg,rgba(18,64,207,.08),rgba(0,191,216,.06));
+  border:1px solid rgba(18,64,207,.15);
+  color:var(--blue);border-radius:99px;
+  padding:4px 12px;font-size:.72rem;font-weight:600;font-family:var(--fm);
+}
+
+/* ═══════════════════════════════════════
+   FEATURES / BENEFITS
+═══════════════════════════════════════ */
+#features{background:var(--surface);}
+.features-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:18px;margin-top:56px;
+}
+.feat-card{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r-lg);padding:26px 22px;
+  transition:all .35s cubic-bezier(.34,1.56,.64,1);
+  position:relative;overflow:hidden;
+}
+.feat-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(18,64,207,.06),rgba(0,191,216,.04));
+  opacity:0;transition:opacity .3s;
+}
+.feat-card:hover::before{opacity:1;}
+.feat-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.feat-icon{font-size:1.8rem;margin-bottom:12px;}
+.feat-name{font-family:var(--fd);font-size:1rem;font-weight:700;margin-bottom:6px;}
+.feat-desc{font-size:.82rem;color:var(--mid);line-height:1.65;}
+
+/* ═══════════════════════════════════════
+   FACULTY — IMAGE-FREE REDESIGN
+═══════════════════════════════════════ */
+#faculty{background:var(--bg);}
+.faculty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px;}
+.fac-card{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s;
+}
+.fac-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-xl);}
+/* coloured top strip + monogram — no photos needed */
+.fac-header{
+  padding:36px 28px 28px;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;gap:18px;
+}
+.fac-header-bio{background:linear-gradient(140deg,#0F2E9E,#1C52F5);}
+.fac-header-chem{background:linear-gradient(140deg,#3B0D8C,#6520E0);}
+.fac-header-phys{background:linear-gradient(140deg,#065C3E,#0D8C5B);}
+.fac-mono{
+  width:68px;height:68px;border-radius:18px;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.3);
+  display:grid;place-items:center;
+  font-family:var(--fd);font-size:1.6rem;font-weight:800;color:#fff;
+  flex-shrink:0;position:relative;z-index:1;
+}
+.fac-header-info{position:relative;z-index:1;color:#fff;}
+.fac-subject{font-family:var(--fm);font-size:.68rem;font-weight:600;opacity:.75;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.fac-name{font-family:var(--fd);font-size:1.15rem;font-weight:700;line-height:1.2;}
+/* decorative circle behind */
+.fac-header::after{
+  content:'';position:absolute;right:-30px;top:-30px;
+  width:130px;height:130px;border-radius:50%;
+  background:rgba(255,255,255,.06);
+}
+.fac-body{padding:24px 28px;}
+.fac-role{font-size:.85rem;color:var(--mid);margin-bottom:6px;}
+.fac-exp-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  background:linear-gradient(135deg,rgba(18,64,207,.08),rgba(0,191,216,.06));
+  border:1px solid rgba(18,64,207,.15);
+  border-radius:99px;padding:4px 12px;
+  font-size:.7rem;font-weight:600;color:var(--blue);
+  font-family:var(--fm);margin-bottom:16px;
+}
+.fac-tags{display:flex;flex-wrap:wrap;gap:7px;}
+.ftag{
+  background:var(--bg);border:1px solid var(--line);
+  border-radius:99px;padding:4px 11px;
+  font-size:.7rem;font-weight:600;color:var(--mid);
+}
+
+/* ═══════════════════════════════════════
+   TESTIMONIALS
+═══════════════════════════════════════ */
+#testimonials{background:var(--surface);}
+.testi-wrap{position:relative;overflow:hidden;margin-top:56px;}
+.testi-track{
+  display:flex;gap:22px;
+  transition:transform .5s cubic-bezier(.77,0,.18,1);
+}
+.testi-card{
+  min-width:calc(33.333% - 15px);background:var(--bg);
+  border:1.5px solid var(--line);border-radius:var(--r-xl);
+  padding:32px;box-shadow:var(--shadow-sm);flex-shrink:0;
+}
+.t-stars{font-size:1rem;margin-bottom:14px;letter-spacing:2px;}
+.t-text{font-size:.92rem;color:var(--mid);line-height:1.78;margin-bottom:22px;font-style:italic;}
+.t-author{display:flex;align-items:center;gap:12px;}
+.t-av{
+  width:44px;height:44px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue),var(--cyan));
+  display:grid;place-items:center;
+  font-family:var(--fd);font-size:1.1rem;font-weight:700;color:#fff;
+}
+.t-name{font-weight:600;font-size:.9rem;}
+.t-role{font-size:.76rem;color:var(--soft);}
+.t-nav{display:flex;justify-content:center;gap:8px;margin-top:28px;}
+.t-dot{width:8px;height:8px;border-radius:50%;background:var(--line);border:none;cursor:pointer;transition:all .3s;}
+.t-dot.active{background:var(--blue);width:24px;border-radius:99px;}
+.t-arrows{display:flex;justify-content:center;gap:10px;margin-top:16px;}
+.tarr{
+  width:44px;height:44px;border-radius:50%;background:var(--glass);
+  backdrop-filter:blur(12px);border:1.5px solid var(--line);
+  cursor:pointer;font-size:1rem;transition:all .3s;color:var(--ink);
+}
+.tarr:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+
+/* ═══════════════════════════════════════
+   CTA BAND
+═══════════════════════════════════════ */
+.cta-band{
+  background:linear-gradient(135deg,var(--blue) 0%,#0B30A8 40%,var(--violet) 100%);
+  padding:90px 0;position:relative;overflow:hidden;
+}
+.cta-band::before{
+  content:'';position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:48px 48px;
+}
+.cta-band .container{position:relative;z-index:1;}
+.cta-band h2{font-family:var(--fd);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#fff;margin-bottom:16px;}
+.cta-band p{color:rgba(255,255,255,.75);font-size:1.05rem;max-width:520px;margin:0 auto 36px;line-height:1.7;}
+.cta-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+/* ═══════════════════════════════════════
+   FAQ
+═══════════════════════════════════════ */
+#faq{background:var(--bg);}
+.faq-list{margin-top:52px;display:flex;flex-direction:column;gap:10px;max-width:800px;margin-inline:auto;}
+.faq-item{
+  background:var(--surface);border:1.5px solid var(--line);
+  border-radius:var(--r-lg);overflow:hidden;transition:box-shadow .3s;
+}
+.faq-item.open{box-shadow:var(--shadow);}
+.faq-q{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:22px 24px;cursor:pointer;
+  font-weight:600;font-size:.97rem;gap:16px;
+}
+.faq-arrow{font-size:.8rem;transition:transform .3s;flex-shrink:0;color:var(--blue);}
+.faq-item.open .faq-arrow{transform:rotate(180deg);}
+.faq-a{
+  padding:0 24px;max-height:0;overflow:hidden;
+  font-size:.9rem;color:var(--mid);line-height:1.78;
+  transition:max-height .4s ease,padding .4s ease;
+}
+.faq-item.open .faq-a{max-height:300px;padding:0 24px 22px;}
+
+/* ═══════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════ */
+#contact{background:var(--surface);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;margin-top:52px;align-items:start;}
+.ci-card{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r-xl);padding:30px;box-shadow:var(--shadow-sm);
+  margin-bottom:18px;
+}
+.branch-name{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-size:1.05rem;font-weight:700;margin-bottom:18px;}
+.branch-name span{font-size:1.4rem;}
+.c-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;font-size:.87rem;color:var(--mid);}
+.c-icon{font-size:1rem;flex-shrink:0;margin-top:1px;}
+.social-row{display:flex;gap:8px;margin:14px 0;}
+.soc-btn{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--glass);border:1.5px solid var(--line);
+  display:grid;place-items:center;font-size:1.05rem;
+  transition:all .3s;
+}
+.soc-btn:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.map-link{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.82rem;color:var(--blue);font-weight:600;
+  padding:8px 16px;background:rgba(18,64,207,.07);
+  border-radius:99px;transition:background .25s;margin-top:4px;
+}
+.map-link:hover{background:rgba(18,64,207,.14);}
+
+/* ── CONTACT FORM ── */
+.cf-wrap{
+  background:var(--bg);border:1.5px solid var(--line);
+  border-radius:var(--r-xl);padding:36px;box-shadow:var(--shadow-sm);
+}
+.cf-title{font-family:var(--fd);font-size:1.4rem;font-weight:700;margin-bottom:24px;}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.form-g{margin-bottom:14px;}
+.form-g label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:var(--mid);}
+.form-g input,.form-g select,.form-g textarea{
+  width:100%;padding:12px 16px;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:var(--r);
+  font-family:var(--fb);font-size:.9rem;color:var(--ink);
+  transition:border-color .25s,box-shadow .25s;outline:none;
+}
+.form-g input:focus,.form-g select:focus,.form-g textarea:focus{
+  border-color:var(--blue);box-shadow:0 0 0 3px rgba(18,64,207,.12);
+}
+.form-g textarea{resize:vertical;min-height:100px;}
+.form-g.has-err input,.form-g.has-err select{border-color:var(--rose);}
+.form-err{display:none;font-size:.75rem;color:var(--rose);margin-top:4px;}
+.form-ok{
+  display:none;padding:16px 20px;
+  background:linear-gradient(135deg,rgba(13,140,91,.1),rgba(0,168,150,.08));
+  border:1.5px solid rgba(13,140,91,.2);border-radius:var(--r);
+  font-size:.9rem;color:var(--green);font-weight:600;
+  text-align:center;margin-top:12px;
+}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{background:var(--ink-2);color:rgba(255,255,255,.75);padding-top:72px;}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:48px;}
+.footer-logo{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.footer-logo .logo-icon{background:linear-gradient(135deg,var(--blue),var(--cyan));}
+.footer-logo span{font-family:var(--fd);font-size:1.2rem;font-weight:700;color:#fff;}
+.fb-desc{font-size:.85rem;line-height:1.7;max-width:280px;margin-bottom:20px;}
+.fsoc{display:flex;gap:8px;}
+.fsoc .soc-btn{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);}
+.fsoc .soc-btn:hover{background:rgba(255,255,255,.15);}
+.footer-col h4{font-family:var(--fd);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:16px;}
+.footer-col ul{display:flex;flex-direction:column;gap:10px;}
+.footer-col ul li a{font-size:.84rem;color:rgba(255,255,255,.6);transition:color .25s;}
+.footer-col ul li a:hover{color:#fff;}
+.footer-div{height:1px;background:rgba(255,255,255,.07);margin:48px 0 24px;}
+.footer-btm{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;padding-bottom:32px;flex-wrap:wrap;gap:12px;color:rgba(255,255,255,.45);}
+.footer-tl{color:rgba(255,255,255,.6);font-family:var(--fm);font-weight:600;}
+
+/* ═══════════════════════════════════════
+   WHATSAPP FLOAT
+═══════════════════════════════════════ */
+.wa{
+  position:fixed;bottom:28px;right:28px;z-index:800;
+  width:56px;height:56px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#1DA851);
+  display:grid;place-items:center;font-size:1.6rem;
+  box-shadow:0 6px 24px rgba(37,211,102,.4);
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.wa:hover{transform:scale(1.12);}
+.wa-ring{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid rgba(37,211,102,.4);
+  animation:waRing 2s ease-out infinite;
+}
+@keyframes waRing{0%{transform:scale(1);opacity:1;}100%{transform:scale(1.5);opacity:0;}}
+
+/* ═══════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.rd1{transition-delay:.1s;}.rd2{transition-delay:.2s;}.rd3{transition-delay:.3s;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:48px;}
+  .hero-right{display:none;}
+  .about-grid{grid-template-columns:1fr;}
+  .counters-grid{grid-template-columns:repeat(2,1fr);}
+  .features-grid{grid-template-columns:repeat(3,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  .section{padding:80px 0;}
+  .nav-links{display:none;}
+  #navCta{display:none!important;}
+  .ham{display:flex;}
+  .courses-grid{grid-template-columns:1fr;}
+  .faculty-grid{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-card{min-width:calc(100% - 0px);}
+  .form-row-2{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;gap:0;width:100%;}
+  .hs+.hs::before{top:0;left:15%;width:70%;height:1px;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .features-grid{grid-template-columns:1fr 1fr;}
+  .counters-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="pgbar"></div>
+
+<!-- ═══════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="container nav-wrap">
+    <a href="#" class="logo">
+      <div class="logo-icon">G</div>
+      Gigamind Academy
+    </a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#courses">Programs</a>
+      <a href="#features">Benefits</a>
+      <a href="#faculty">Faculty</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" aria-pressed="false">🌙</button>
+      <a href="#contact" class="btn btn-p btn-sm" id="navCta">Enroll Now</a>
+      <div class="ham" id="ham" aria-label="Open menu" aria-expanded="false" role="button" tabindex="0">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu" role="dialog" aria-label="Mobile navigation">
+  <a href="#about" class="mob-lnk">About</a>
+  <a href="#courses" class="mob-lnk">Programs</a>
+  <a href="#features" class="mob-lnk">Benefits</a>
+  <a href="#faculty" class="mob-lnk">Faculty</a>
+  <a href="#testimonials" class="mob-lnk">Reviews</a>
+  <a href="#contact" class="mob-lnk">Contact</a>
+  <a href="#contact" class="btn btn-p" style="width:fit-content;">Enroll Now →</a>
+  <button id="mobClose" style="background:none;border:none;font-size:1.4rem;cursor:pointer;color:var(--ink);align-self:flex-start;">✕ Close</button>
+</div>
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<section id="hero" aria-label="Hero">
+  <div class="hero-bg"></div>
+  <div class="hero-mesh" aria-hidden="true"></div>
+
+  <!-- Decorative floating science elements — all z-index:1, behind content -->
+  <div aria-hidden="true">
+    <!-- Periodic element chips -->
+    <div class="sci-float elem-chip fa" style="top:9%;left:2%;opacity:.85;z-index:1;">
+      <span class="en">1</span><span class="es" style="color:var(--blue)">H</span><span class="el">Hydrogen</span>
+    </div>
+    <div class="sci-float elem-chip fa3" style="top:5%;right:5%;opacity:.82;z-index:1;">
+      <span class="en">8</span><span class="es" style="color:var(--rose)">O</span><span class="el">Oxygen</span>
+    </div>
+    <div class="sci-float elem-chip fb2" style="top:25%;right:1.5%;opacity:.70;z-index:1;">
+      <span class="en">7</span><span class="es" style="color:var(--teal)">N</span><span class="el">Nitrogen</span>
+    </div>
+    <div class="sci-float elem-chip fa4" style="bottom:28%;left:.5%;opacity:.65;z-index:1;">
+      <span class="en">6</span><span class="es" style="color:var(--violet)">C</span><span class="el">Carbon</span>
+    </div>
+    <div class="sci-float elem-chip fb4" style="bottom:10%;right:2%;opacity:.60;z-index:1;">
+      <span class="en">20</span><span class="es" style="color:var(--gold)">Ca</span><span class="el">Calcium</span>
+    </div>
+    <!-- Formulas -->
+    <div class="sci-float formula-chip fa2" style="top:16%;right:20%;opacity:.80;color:var(--blue);z-index:1;border-color:rgba(18,64,207,.22);">F = ma</div>
+    <div class="sci-float formula-chip fb3" style="top:38%;left:1.5%;opacity:.65;color:var(--violet);z-index:1;border-color:rgba(101,32,224,.20);">E = mc²</div>
+    <div class="sci-float formula-chip fa5" style="bottom:22%;right:.8%;opacity:.62;color:var(--teal);z-index:1;border-color:rgba(0,168,150,.20);">PV = nRT</div>
+    <div class="sci-float formula-chip fb2" style="bottom:11%;left:3%;opacity:.55;color:var(--gold);z-index:1;border-color:rgba(212,150,10,.20);">pH = −log[H⁺]</div>
+    <!-- Score badges -->
+    <div class="sci-float score-badge fa3" style="top:44%;right:.2%;background:linear-gradient(135deg,var(--blue),#0B30A8);z-index:1;">📊 NEET Rank: 487</div>
+    <div class="sci-float score-badge fb" style="top:63%;left:1.5%;background:linear-gradient(135deg,var(--violet),#4B1BAA);z-index:1;">🧪 Bio Score: 98%</div>
+    <div class="sci-float score-badge fa4" style="bottom:19%;right:14%;background:linear-gradient(135deg,var(--teal),#007A6E);z-index:1;">⚡ Physics: 95%</div>
+  </div>
+
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div class="hero-left">
+        <div class="eyebrow-pill">
+          <span class="eyebrow-dot"></span>
+          India &amp; UAE's Rising EdTech Brand
+        </div>
+        <h1 class="hero-h1">
+          <span class="brand-gradient">Gigamind</span><br/>Academy
+        </h1>
+        <p class="hero-sub">Shaping Future Doctors &amp; Academic Achievers</p>
+        <p class="hero-desc">Expert coaching for NEET, Class 11 &amp; Class 12 with concept-based learning, regular tests, strategic preparation, and personal mentorship.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-p">✨ Enroll Now</a>
+          <a href="#contact" class="btn btn-o">📅 Book Free Demo</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs">
+            <div class="hs-n"><span class="ca" data-t="500">0</span>+</div>
+            <div class="hs-l">Students Enrolled</div>
+          </div>
+          <div class="hs">
+            <div class="hs-n"><span class="ca" data-t="95">0</span>%</div>
+            <div class="hs-l">Pass Rate</div>
+          </div>
+          <div class="hs">
+            <div class="hs-n"><span class="ca" data-t="8">0</span></div>
+            <div class="hs-l">Expert Faculty</div>
+          </div>
+          <div class="hs">
+            <div class="hs-n"><span class="ca" data-t="2">0</span></div>
+            <div class="hs-l">Branches</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Performance Card -->
+      <div class="hero-right">
+        <div class="perf-card">
+          <div class="perf-head">
+            <div class="perf-title">Student Performance</div>
+            <div class="perf-sub">NEET Preparation • Batch 2025–26</div>
+          </div>
+          <div class="subject-tabs">
+            <div class="stab active"><div class="stab-icon">🧬</div><div class="stab-name">Biology</div></div>
+            <div class="stab"><div class="stab-icon">⚗️</div><div class="stab-name">Chemistry</div></div>
+            <div class="stab"><div class="stab-icon">⚡</div><div class="stab-name">Physics</div></div>
+          </div>
+          <div class="chart-label">Avg. Class Performance</div>
+          <div class="bar-row"><div class="bar-label">Biology</div><div class="bar-track"><div class="bar-fill bf-b" id="b1"></div></div><div class="bar-val">92%</div></div>
+          <div class="bar-row"><div class="bar-label">Chemistry</div><div class="bar-track"><div class="bar-fill bf-v" id="b2"></div></div><div class="bar-val">88%</div></div>
+          <div class="bar-row"><div class="bar-label">Physics</div><div class="bar-track"><div class="bar-fill bf-t" id="b3"></div></div><div class="bar-val">85%</div></div>
+          <div class="bar-row"><div class="bar-label">Mock Tests</div><div class="bar-track"><div class="bar-fill bf-g" id="b4"></div></div><div class="bar-val">95%</div></div>
+          <div class="perf-foot">
+            <div class="pf-label">Next Test: <strong>This Sunday</strong></div>
+            <div class="pf-badge">🏆 Top Batch</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     COUNTERS
+═══════════════════════════════════════ -->
+<section id="counters">
+  <div class="container">
+    <div class="counters-grid">
+      <div class="count-card reveal">
+        <div class="count-icon">🎓</div>
+        <div class="count-num"><span class="ca" data-t="500">0</span>+</div>
+        <div class="count-label">Students Enrolled</div>
+      </div>
+      <div class="count-card reveal rd1">
+        <div class="count-icon">🏆</div>
+        <div class="count-num"><span class="ca" data-t="95">0</span>%</div>
+        <div class="count-label">NEET Pass Rate</div>
+      </div>
+      <div class="count-card reveal rd2">
+        <div class="count-icon">👨‍🏫</div>
+        <div class="count-num"><span class="ca" data-t="8">0</span></div>
+        <div class="count-label">Expert Mentors</div>
+      </div>
+      <div class="count-card reveal rd3">
+        <div class="count-icon">🌍</div>
+        <div class="count-num"><span class="ca" data-t="2">0</span></div>
+        <div class="count-label">Countries (India + UAE)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     ABOUT
+═══════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-big-card">
+          <div class="abc-label">Years of Excellence</div>
+          <div class="abc-num">3+</div>
+          <div class="abc-text">Building top-ranking NEET aspirants across India and the UAE with discipline, consistency, and expert guidance.</div>
+        </div>
+        <div class="about-mini-cards">
+          <div class="amc">
+            <div class="amc-icon">🇮🇳</div>
+            <div class="amc-title">Hyderabad</div>
+            <div class="amc-sub">Old Malakpet Branch</div>
+          </div>
+          <div class="amc">
+            <div class="amc-icon">🇦🇪</div>
+            <div class="amc-title">Abu Dhabi</div>
+            <div class="amc-sub">Baniyas UAE Branch</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-right reveal rd2">
+        <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Who We Are</div>
+        <h2 class="display">Built on <span class="hi">Discipline,</span><br/>Driven by Results</h2>
+        <p class="lead">Gigamind Academy is a high-performance coaching institute dedicated to producing top NEET scorers and academic achievers through structured, personalised learning.</p>
+        <div class="about-points">
+          <div class="ap">
+            <div class="ap-icon b">🧠</div>
+            <div>
+              <div class="ap-title">Concept-First Teaching</div>
+              <div class="ap-desc">Deep conceptual clarity over rote learning ensures students understand the "why," not just the "what."</div>
+            </div>
+          </div>
+          <div class="ap">
+            <div class="ap-icon v">📊</div>
+            <div>
+              <div class="ap-title">Data-Driven Progress</div>
+              <div class="ap-desc">Weekly Sunday tests, performance reports, and personalised analytics track every student's trajectory.</div>
+            </div>
+          </div>
+          <div class="ap">
+            <div class="ap-icon t">🌐</div>
+            <div>
+              <div class="ap-title">Dual Country Reach</div>
+              <div class="ap-desc">Serving ambitious students in both Hyderabad, India, and Abu Dhabi, UAE with equal quality and care.</div>
+            </div>
+          </div>
+          <div class="ap">
+            <div class="ap-icon g">🤝</div>
+            <div>
+              <div class="ap-title">Personal Mentorship</div>
+              <div class="ap-desc">Each student gets dedicated mentor attention, regular parent updates, and ongoing academic support.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     COURSES
+═══════════════════════════════════════ -->
+<section id="courses" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Our Programs</div>
+      <h2 class="display">Choose Your <span class="hi">Academic Path</span></h2>
+      <p class="lead center">Three focused programs designed to take you from aspiring to achieving — whether you're targeting NEET or board excellence.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card reveal">
+        <div class="course-banner cb-neet">
+          <span class="course-banner-icon">🩺</span>
+          <span class="course-banner-badge">Premium</span>
+        </div>
+        <div class="course-body">
+          <h3 class="course-name">NEET Coaching</h3>
+          <p class="course-desc">Comprehensive NEET preparation covering Biology, Chemistry, and Physics with regular mock tests, doubt sessions, and exam strategy coaching.</p>
+          <div class="course-tags">
+            <span class="ctag">Biology</span>
+            <span class="ctag">Chemistry</span>
+            <span class="ctag">Physics</span>
+            <span class="ctag">Mock Tests</span>
+            <span class="ctag">Strategy</span>
+          </div>
+          <a href="#contact" class="btn btn-p btn-sm">Enroll Now →</a>
+        </div>
+      </div>
+      <div class="course-card reveal rd1">
+        <div class="course-banner cb-11">
+          <span class="course-banner-icon">📐</span>
+          <span class="course-banner-badge">Foundation</span>
+        </div>
+        <div class="course-body">
+          <h3 class="course-name">Class 11 Coaching</h3>
+          <p class="course-desc">Strong foundation building for Physics, Chemistry, Biology, and Mathematics with concept-focused teaching that sets you up for long-term success.</p>
+          <div class="course-tags">
+            <span class="ctag">Physics</span>
+            <span class="ctag">Chemistry</span>
+            <span class="ctag">Biology</span>
+            <span class="ctag">Maths</span>
+            <span class="ctag">DPPs</span>
+          </div>
+          <a href="#contact" class="btn btn-p btn-sm">Learn More →</a>
+        </div>
+      </div>
+      <div class="course-card reveal rd2">
+        <div class="course-banner cb-12">
+          <span class="course-banner-icon">🎯</span>
+          <span class="course-banner-badge">Board + Competitive</span>
+        </div>
+        <div class="course-body">
+          <h3 class="course-name">Class 12 Coaching</h3>
+          <p class="course-desc">Board exam preparation combined with competitive exam strategies for excellent academic performance and a strong NEET foundation.</p>
+          <div class="course-tags">
+            <span class="ctag">Board Prep</span>
+            <span class="ctag">NEET Base</span>
+            <span class="ctag">Strategy</span>
+            <span class="ctag">Mind Maps</span>
+          </div>
+          <a href="#contact" class="btn btn-p btn-sm">Learn More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FEATURES
+═══════════════════════════════════════ -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Student Benefits</div>
+      <h2 class="display">Everything You <span class="hi">Need to Excel</span></h2>
+      <p class="lead center">A complete academic ecosystem engineered for NEET and board exam success.</p>
+    </div>
+    <div class="features-grid" style="margin-top:52px;">
+      <div class="feat-card reveal"><div class="feat-icon">📖</div><div class="feat-name">Daily Lectures</div><div class="feat-desc">Structured sessions every day covering the full syllabus systematically.</div></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">✏️</div><div class="feat-name">Handwritten Notes</div><div class="feat-desc">Mentor-crafted notes for every chapter, simplified for quick recall.</div></div>
+      <div class="feat-card reveal rd2"><div class="feat-icon">📄</div><div class="feat-name">PDF Study Material</div><div class="feat-desc">Comprehensive digital resources accessible anytime, anywhere.</div></div>
+      <div class="feat-card reveal rd3"><div class="feat-icon">🧩</div><div class="feat-name">Daily Practice Problems</div><div class="feat-desc">1000+ DPPs every day to build the speed and accuracy for exam day.</div></div>
+      <div class="feat-card reveal"><div class="feat-icon">🔄</div><div class="feat-name">Weekly Revision</div><div class="feat-desc">Spaced repetition sessions to lock concepts firmly in long-term memory.</div></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">📊</div><div class="feat-name">Sunday Tests</div><div class="feat-desc">Full-length weekly tests with detailed score analysis and feedback.</div></div>
+      <div class="feat-card reveal rd2"><div class="feat-icon">🗺️</div><div class="feat-name">Mind Maps</div><div class="feat-desc">Visual summaries for fast last-minute revision that actually sticks.</div></div>
+      <div class="feat-card reveal rd3"><div class="feat-icon">🃏</div><div class="feat-name">Flashcards</div><div class="feat-desc">Quick-recall cards for formulas, biological terms, and key facts.</div></div>
+      <div class="feat-card reveal"><div class="feat-icon">🙋</div><div class="feat-name">Doubt Solving</div><div class="feat-desc">Daily dedicated sessions — no question goes unanswered.</div></div>
+      <div class="feat-card reveal rd1"><div class="feat-icon">📈</div><div class="feat-name">Performance Tracking</div><div class="feat-desc">Personalised progress reports after every assessment with action steps.</div></div>
+      <div class="feat-card reveal rd2"><div class="feat-icon">👨‍👩‍👧</div><div class="feat-name">Parent Updates</div><div class="feat-desc">Regular communication so families stay informed and involved.</div></div>
+      <div class="feat-card reveal rd3"><div class="feat-icon">🏅</div><div class="feat-name">Achievement Rewards</div><div class="feat-desc">Recognition and incentives to keep students motivated and consistent.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FACULTY — NO IMAGES
+═══════════════════════════════════════ -->
+<section id="faculty" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Our Team</div>
+      <h2 class="display">Learn From <span class="hi">Dedicated Mentors</span></h2>
+      <p class="lead center">Our faculty simplifies complex concepts and guides each student personally throughout their journey.</p>
+    </div>
+    <div class="faculty-grid">
+      <div class="fac-card reveal rd1">
+        <div class="fac-header fac-header-bio">
+          <div class="fac-mono">B</div>
+          <div class="fac-header-info">
+            <div class="fac-subject">🧬 Biology Expert</div>
+            <div class="fac-name">Biology &amp; NEET Expert</div>
+          </div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-role">Lead NEET Biology Mentor</div>
+          <span class="fac-exp-badge">⭐ 5+ Years Experience</span>
+          <div class="fac-tags">
+            <span class="ftag">Botany</span>
+            <span class="ftag">Zoology</span>
+            <span class="ftag">NEET Strategy</span>
+            <span class="ftag">Human Physiology</span>
+          </div>
+        </div>
+      </div>
+      <div class="fac-card reveal rd2">
+        <div class="fac-header fac-header-chem">
+          <div class="fac-mono">C</div>
+          <div class="fac-header-info">
+            <div class="fac-subject">⚗️ Chemistry Specialist</div>
+            <div class="fac-name">Chemistry Specialist</div>
+          </div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-role">Physical, Organic &amp; Inorganic</div>
+          <span class="fac-exp-badge">⭐ 6+ Years Experience</span>
+          <div class="fac-tags">
+            <span class="ftag">Physical Chem</span>
+            <span class="ftag">Organic Chem</span>
+            <span class="ftag">Inorganic</span>
+            <span class="ftag">Numericals</span>
+          </div>
+        </div>
+      </div>
+      <div class="fac-card reveal rd3">
+        <div class="fac-header fac-header-phys">
+          <div class="fac-mono">P</div>
+          <div class="fac-header-info">
+            <div class="fac-subject">⚡ Physics &amp; Maths</div>
+            <div class="fac-name">Physics &amp; Maths Faculty</div>
+          </div>
+        </div>
+        <div class="fac-body">
+          <div class="fac-role">Class 11, 12 &amp; NEET Physics</div>
+          <span class="fac-exp-badge">⭐ 7+ Years Experience</span>
+          <div class="fac-tags">
+            <span class="ftag">Mechanics</span>
+            <span class="ftag">Electrostatics</span>
+            <span class="ftag">Thermodynamics</span>
+            <span class="ftag">Board Maths</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════ -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Student Reviews</div>
+      <h2 class="display">Student <span class="hi">Success Stories</span></h2>
+      <p class="lead center">Hear from students whose lives changed with the right guidance and consistent effort.</p>
+    </div>
+    <div class="testi-wrap reveal">
+      <div class="testi-track" id="tTrack">
+        <div class="testi-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The teaching style is very easy to understand and the tests improved my confidence tremendously. I never thought I could score this well in NEET."</p>
+          <div class="t-author">
+            <div class="t-av">A</div>
+            <div><div class="t-name">Ayesha R.</div><div class="t-role">NEET Student, Hyderabad</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"Best coaching for disciplined preparation and revision. The Sunday tests helped me identify my weak spots every single week and fix them on time."</p>
+          <div class="t-author">
+            <div class="t-av">M</div>
+            <div><div class="t-name">Mohammed S.</div><div class="t-role">Class 12, Old Malakpet</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The notes and practice questions helped me improve a lot. The faculty is very patient and explains every concept until you truly understand it."</p>
+          <div class="t-author">
+            <div class="t-av">P</div>
+            <div><div class="t-name">Priya K.</div><div class="t-role">Class 11, Hyderabad</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"Mind maps and flashcards made revision so much easier. I used to struggle with organic chemistry but now it feels like second nature. Highly recommend!"</p>
+          <div class="t-author">
+            <div class="t-av">R</div>
+            <div><div class="t-name">Rahul T.</div><div class="t-role">NEET Aspirant, Abu Dhabi</div></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="t-stars">★★★★★</div>
+          <p class="t-text">"The parent updates feature is amazing. My parents could track my progress and it motivated me to work harder. Gigamind truly cares about students."</p>
+          <div class="t-author">
+            <div class="t-av">F</div>
+            <div><div class="t-name">Fatima N.</div><div class="t-role">Class 12, Abu Dhabi UAE</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="t-nav" id="tDots"></div>
+      <div class="t-arrows">
+        <button class="tarr" id="tPrev" aria-label="Previous">←</button>
+        <button class="tarr" id="tNext" aria-label="Next">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CTA BAND
+═══════════════════════════════════════ -->
+<div class="cta-band">
+  <div class="container center">
+    <h2>Ready to Begin Your Journey?</h2>
+    <p>Join 500+ students who are already transforming their academic futures at Gigamind Academy. Your NEET rank starts here.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn btn-ghost">📅 Book Free Demo</a>
+      <a href="https://wa.me/916303924963" class="btn" style="background:#fff;color:var(--blue);" target="_blank" rel="noopener">💬 WhatsApp Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     FAQ
+═══════════════════════════════════════ -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>FAQ</div>
+      <h2 class="display">Frequently Asked <span class="hi">Questions</span></h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">What is the batch size at Gigamind Academy?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">We maintain small, focused batches to ensure every student receives personal attention from our faculty.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Do you offer online classes?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Yes, we offer both in-person classes at our Hyderabad and Abu Dhabi branches, as well as online sessions for remote students.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How are Sunday tests conducted and evaluated?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Full-length tests are conducted every Sunday in NEET exam format. Detailed analysis with subject-wise, chapter-wise breakdowns is shared within 24 hours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is there a free demo class before enrolling?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Absolutely! We offer a free demo class so students and parents can experience our teaching methodology before making any commitment. Contact us to book yours.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What study materials are provided?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Students receive handwritten notes, PDF study material, daily practice problems, mind maps, and flashcards — all curated specifically for NEET, Class 11, and Class 12 curricula.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Are there any scholarships or fee concessions available?<span class="faq-arrow">▼</span></div>
+        <div class="faq-a">Yes, we offer merit-based scholarships. Please contact our team directly for details on eligibility and available concessions.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="center reveal">
+      <div class="eyebrow-pill"><span class="eyebrow-dot"></span>Get In Touch</div>
+      <h2 class="display"><span class="hi">Contact Us</span></h2>
+      <p class="lead center">Reach out to enroll, book your free demo, or ask any questions. We respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="ci-card reveal">
+          <div class="branch-name"><span>🇮🇳</span> India Branch</div>
+          <div class="c-row"><span class="c-icon">📍</span><span>16-9-423/C, Old Malakpet, Near Water Tank, Hyderabad – 500036</span></div>
+          <div class="c-row"><span class="c-icon">📞</span><a href="tel:+916303924963">+91 6303924963</a></div>
+          <div class="c-row"><span class="c-icon">✉️</span><span>info@gigamindacademy.in</span></div>
+          <div class="social-row">
+            <a href="https://wa.me/916303924963" class="soc-btn" title="WhatsApp" aria-label="WhatsApp India">💬</a>
+            <a href="#" class="soc-btn" aria-label="Instagram">📸</a>
+            <a href="#" class="soc-btn" aria-label="Facebook">👥</a>
+            <a href="#" class="soc-btn" aria-label="YouTube">▶️</a>
+          </div>
+          <a href="https://maps.google.com/?q=Old+Malakpet+Hyderabad" target="_blank" rel="noopener" class="map-link">📍 Open in Google Maps →</a>
+        </div>
+        <div class="ci-card reveal rd1">
+          <div class="branch-name"><span>🇦🇪</span> UAE Branch</div>
+          <div class="c-row"><span class="c-icon">📍</span><span>Villa No 45, Baniyas East 7th, Abu Dhabi, UAE</span></div>
+          <div class="c-row"><span class="c-icon">📞</span><a href="tel:+971582887447">+971 582887447</a></div>
+          <div class="c-row"><span class="c-icon">✉️</span><span>uae@gigamindacademy.in</span></div>
+          <div class="social-row">
+            <a href="https://wa.me/971582887447" class="soc-btn" aria-label="WhatsApp UAE">💬</a>
+            <a href="#" class="soc-btn" aria-label="Instagram UAE">📸</a>
+          </div>
+          <a href="https://maps.google.com/?q=Baniyas+Abu+Dhabi+UAE" target="_blank" rel="noopener" class="map-link">📍 Open in Google Maps →</a>
+        </div>
+      </div>
+
+      <div class="cf-wrap reveal rd2">
+        <div class="cf-title">Send Us a Message ✨</div>
+        <div class="form-row-2">
+          <div class="form-g" id="gf"><label for="fname">Student Name *</label><input type="text" placeholder="Your full name" id="fname" autocomplete="name"/><span class="form-err" id="ef">Please enter your name.</span></div>
+          <div class="form-g"><label for="fpn">Parent Name</label><input type="text" placeholder="Parent / guardian name" id="fpn" autocomplete="name"/></div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-g" id="gp"><label for="fph">Phone Number *</label><input type="tel" placeholder="+91 or +971" id="fph" autocomplete="tel"/><span class="form-err" id="ep">Please enter your phone number.</span></div>
+          <div class="form-g"><label for="fem">Email Address</label><input type="email" placeholder="your@email.com" id="fem" autocomplete="email"/></div>
+        </div>
+        <div class="form-g" id="gc"><label for="fco">Interested In *</label><select id="fco"><option value="">Select a program</option><option>NEET Coaching</option><option>Class 11 Coaching</option><option>Class 12 Coaching</option><option>Free Demo Class</option></select><span class="form-err" id="ec">Please select a program.</span></div>
+        <div class="form-g"><label for="fbr">Branch</label><select id="fbr"><option>Hyderabad, India</option><option>Abu Dhabi, UAE</option></select></div>
+        <div class="form-g"><label for="fmsg">Message</label><textarea placeholder="Any specific questions or requirements?" id="fmsg"></textarea></div>
+        <button type="button" class="btn btn-p" style="width:100%;justify-content:center;" id="fSubmit">Send Message ✉️</button>
+        <div class="form-ok" id="fOk">🎉 Thank you! We'll reach out within 24 hours to schedule your free demo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div class="logo-icon">G</div>
+          <span>Gigamind Academy</span>
+        </div>
+        <p class="fb-desc">Discipline • Consistency • Success. Expert coaching for NEET, Class 11 &amp; 12 with personal mentorship across India and UAE.</p>
+        <div class="fsoc">
+          <a href="https://wa.me/916303924963" class="soc-btn" aria-label="WhatsApp">💬</a>
+          <a href="#" class="soc-btn" aria-label="Instagram">📸</a>
+          <a href="#" class="soc-btn" aria-label="Facebook">👥</a>
+          <a href="#" class="soc-btn" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#courses">Our Programs</a></li>
+          <li><a href="#features">Student Benefits</a></li>
+          <li><a href="#faculty">Faculty</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul>
+          <li><a href="#courses">NEET Coaching</a></li>
+          <li><a href="#courses">Class 11 Coaching</a></li>
+          <li><a href="#courses">Class 12 Coaching</a></li>
+          <li><a href="#contact">Free Demo Class</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+916303924963">🇮🇳 +91 6303924963</a></li>
+          <li><a href="tel:+971582887447">🇦🇪 +971 582887447</a></li>
+          <li><a href="#">Old Malakpet, Hyderabad</a></li>
+          <li><a href="#">Baniyas, Abu Dhabi UAE</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-div"></div>
+    <div class="footer-btm">
+      <span>© 2026 Gigamind Academy. All rights reserved.</span>
+      <span class="footer-tl">Discipline • Consistency • Success</span>
+      <span>Made with ❤️ for future doctors</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/916303924963" class="wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <div class="wa-ring"></div>💬
+</a>
+
+<script>
+/* ── PROGRESS BAR + NAV ── */
+const nav=document.getElementById('nav');
+const pgbar=document.getElementById('pgbar');
+const navCta=document.getElementById('navCta');
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY;
+  const pct=s/(document.body.scrollHeight-window.innerHeight)*100;
+  pgbar.style.width=pct+'%';
+  nav.classList.toggle('scrolled',s>60);
+  navCta.style.display=s>60?'inline-flex':'none';
+},{passive:true});
+
+/* ── MOBILE MENU ── */
+const ham=document.getElementById('ham');
+const mob=document.getElementById('mobMenu');
+const closeMobBtn=document.getElementById('mobClose');
+const openMob=()=>{mob.classList.add('open');ham.setAttribute('aria-expanded','true');};
+const closeMob=()=>{mob.classList.remove('open');ham.setAttribute('aria-expanded','false');};
+ham.addEventListener('click',()=>mob.classList.contains('open')?closeMob():openMob());
+closeMobBtn.addEventListener('click',closeMob);
+document.querySelectorAll('.mob-lnk').forEach(l=>l.addEventListener('click',closeMob));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMob();});
+
+/* ── THEME ── */
+const themeBtn=document.getElementById('themeBtn');
+let dark=localStorage.getItem('gma-theme')==='dark';
+const applyTheme=()=>{
+  document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  themeBtn.textContent=dark?'☀️':'🌙';
+  themeBtn.setAttribute('aria-pressed',String(dark));
+  localStorage.setItem('gma-theme',dark?'dark':'light');
+};
+applyTheme();
+themeBtn.addEventListener('click',()=>{dark=!dark;applyTheme();});
+
+/* ── SCROLL REVEAL ── */
+const revObs=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+/* ── COUNTER ANIMATION ── */
+function animCount(el){
+  const target=parseInt(el.dataset.t);
+  const dur=1600;const start=performance.now();
+  (function step(now){
+    const p=Math.min((now-start)/dur,1);
+    const ease=p<0.5?2*p*p:(-1+(4-2*p)*p);
+    el.textContent=Math.floor(ease*target);
+    p<1?requestAnimationFrame(step):el.textContent=target;
+  })(performance.now());
+}
+/* Hero stats animate on load */
+setTimeout(()=>document.querySelectorAll('.hero-stats .ca').forEach(animCount),700);
+/* Counters section animate on scroll */
+let counted=false;
+const cObs=new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('#counters .ca').forEach(animCount);
+  }
+},{threshold:0.3});
+if(document.getElementById('counters'))cObs.observe(document.getElementById('counters'));
+
+/* ── HERO BARS ── */
+setTimeout(()=>{
+  [{id:'b1',w:92},{id:'b2',w:88},{id:'b3',w:85},{id:'b4',w:95}].forEach(b=>{
+    const el=document.getElementById(b.id);
+    if(el)setTimeout(()=>{el.style.width=b.w+'%';},300);
+  });
+},900);
+
+/* ── TESTIMONIALS CAROUSEL ── */
+const track=document.getElementById('tTrack');
+const dotsWrap=document.getElementById('tDots');
+const cards=Array.from(track.querySelectorAll('.testi-card'));
+let cur=0;
+const vis=()=>window.innerWidth<700?1:window.innerWidth<1024?2:3;
+cards.forEach((_,i)=>{
+  const d=document.createElement('button');
+  d.type='button';d.className='t-dot'+(i===0?' active':'');
+  d.setAttribute('aria-label','Testimonial '+(i+1));
+  d.addEventListener('click',()=>go(i));
+  dotsWrap.appendChild(d);
+});
+function go(n){
+  const max=Math.max(0,cards.length-vis());
+  cur=Math.max(0,Math.min(n,max));
+  const w=cards[0].offsetWidth+22;
+  track.style.transform=`translateX(-${cur*w}px)`;
+  dotsWrap.querySelectorAll('.t-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
+}
+document.getElementById('tPrev').addEventListener('click',()=>go(cur-1));
+document.getElementById('tNext').addEventListener('click',()=>go(cur+1));
+let ap=setInterval(()=>{const max=Math.max(0,cards.length-vis());go(cur>=max?0:cur+1);},4500);
+track.addEventListener('mouseenter',()=>clearInterval(ap));
+track.addEventListener('mouseleave',()=>{ap=setInterval(()=>{const max=Math.max(0,cards.length-vis());go(cur>=max?0:cur+1);},4500);});
+window.addEventListener('resize',()=>go(cur),{passive:true});
+
+/* ── FAQ ── */
+document.querySelectorAll('.faq-q').forEach(q=>{
+  q.setAttribute('role','button');q.setAttribute('tabindex','0');
+  q.addEventListener('click',()=>{
+    const item=q.parentElement;const was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+    if(!was)item.classList.add('open');
+  });
+  q.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();q.click();}});
+});
+
+/* ── CONTACT FORM ── */
+function setErr(gid,eid,show){
+  const g=document.getElementById(gid),e=document.getElementById(eid);
+  if(!g||!e)return;
+  g.classList.toggle('has-err',show);e.style.display=show?'block':'none';
+}
+document.getElementById('fSubmit').addEventListener('click',()=>{
+  const n=document.getElementById('fname').value.trim();
+  const p=document.getElementById('fph').value.trim();
+  const c=document.getElementById('fco').value;
+  const ne=!n,pe=!p,ce=!c;
+  setErr('gf','ef',ne);setErr('gp','ep',pe);setErr('gc','ec',ce);
+  if(ne||pe||ce)return;
+  document.getElementById('fSubmit').style.display='none';
+  document.getElementById('fOk').style.display='block';
+});
+['fname','fph','fco'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  const gm={fname:'gf',fph:'gp',fco:'gc'};
+  const em={fname:'ef',fph:'ep',fco:'ec'};
+  el.addEventListener('input',()=>setErr(gm[id],em[id],false));
+});
+</script>
+</body>
+</html>
